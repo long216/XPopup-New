@@ -146,14 +146,21 @@ public abstract class BasePopupView extends FrameLayout implements LifecycleObse
             if(activity!=null && !activity.isFinishing() && !dialog.isShowing()) dialog.show();
         }
 
-        //2. 注册对话框监听器
+        registerKeyboardListener();
+    }
+
+    void notifyKeyboardHeightChanged(int height) {
+        onKeyboardHeightChange(height);
+        if (popupInfo != null && popupInfo.xPopupCallback != null) {
+            popupInfo.xPopupCallback.onKeyBoardStateChanged(this, height);
+        }
+    }
+
+    void registerKeyboardListener() {
         KeyboardUtils.registerSoftInputChangedListener(getHostWindow(), BasePopupView.this, new KeyboardUtils.OnSoftInputChangedListener() {
             @Override
             public void onSoftInputChanged(int height) {
-                onKeyboardHeightChange(height);
-                if (popupInfo != null && popupInfo.xPopupCallback != null) {
-                    popupInfo.xPopupCallback.onKeyBoardStateChanged(BasePopupView.this, height);
-                }
+                notifyKeyboardHeightChanged(height);
                 if (height == 0) { // 说明输入法隐藏
                     post(new Runnable() {
                         @Override
@@ -172,8 +179,6 @@ public abstract class BasePopupView extends FrameLayout implements LifecycleObse
                 }
             }
         });
-        // 2. do init，game start.
-//        init();
     }
 
     protected Activity getActivity(){
@@ -355,12 +360,15 @@ public abstract class BasePopupView extends FrameLayout implements LifecycleObse
             if (BasePopupView.this instanceof FullScreenPopupView) focusAndProcessBackPress();
             if (popupInfo != null && popupInfo.xPopupCallback != null)
                 popupInfo.xPopupCallback.onShow(BasePopupView.this);
-            //再次检测移动距离
-            if (getHostWindow() != null && XPopupUtils.getDecorViewInvisibleHeight(getHostWindow()) > 0 && !hasMoveUp) {
-                XPopupUtils.moveUpToKeyboard(XPopupUtils.getDecorViewInvisibleHeight(getHostWindow()), BasePopupView.this);
-            }
+            checkKeyboardAfterShow();
         }
     };
+
+    void checkKeyboardAfterShow() {
+        if (hasMoveUp || getHostWindow() == null) return;
+        int height = XPopupUtils.getDecorViewInvisibleHeight(getHostWindow());
+        if (height > 0) XPopupUtils.moveUpToKeyboard(height, this);
+    }
 
     private ShowSoftInputTask showSoftInputTask;
     public void focusAndProcessBackPress() {
