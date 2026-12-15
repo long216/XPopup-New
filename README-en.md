@@ -47,7 +47,7 @@ Scan qrcode to download Demo.apk：
 
 ## Gradle
 
-[XPopup-New 2.9.24](https://github.com/long216/XPopup-New/releases/tag/2.9.24) is available on JitPack without a token. Use `minSdk >= 21` and `compileSdk >= 35`.
+[XPopup-New 2.9.25](https://github.com/long216/XPopup-New/releases/tag/2.9.25) is available on JitPack without a token. Use `minSdk >= 21` and `compileSdk >= 35`.
 
 Keep `google()` and `mavenCentral()` in `settings.gradle.kts` or `settings.gradle`. Add JitPack once for both XPopup-New and EasyAdapter. If you use repository filters, include both `com.github.long216` and `com.github.li-xiaojun`.
 
@@ -64,7 +64,7 @@ dependencyResolutionManagement {
 Add the dependency to your module's `build.gradle.kts` or `build.gradle`.
 
 ```kotlin
-implementation("com.github.long216:XPopup-New:2.9.24")
+implementation("com.github.long216:XPopup-New:2.9.25")
 ```
 
 ## WIKI

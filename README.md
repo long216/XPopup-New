@@ -85,7 +85,7 @@ Gif录制的有些卡顿，真机预览效果更佳。扫描二维码下载Demo�
 
 ## Gradle
 
-[XPopup-New 2.9.24](https://github.com/long216/XPopup-New/releases/tag/2.9.24) 可直接从 JitPack 获取，无需 Token。要求 `minSdk >= 21`、`compileSdk >= 35`。
+[XPopup-New 2.9.25](https://github.com/long216/XPopup-New/releases/tag/2.9.25) 可直接从 JitPack 获取，无需 Token。要求 `minSdk >= 21`、`compileSdk >= 35`。
 
 在 `settings.gradle.kts` 或 `settings.gradle` 中保留 `google()` 和 `mavenCentral()`，只需额外添加 JitPack。已有 JitPack 配置的项目无需重复添加。如果配置了仓库过滤规则，请允许 `com.github.long216` 和 `com.github.li-xiaojun` 两个组。
 
@@ -102,12 +102,12 @@ dependencyResolutionManagement {
 在模块的 `build.gradle.kts` 或 `build.gradle` 的 `dependencies` 中添加依赖。
 
 ```kotlin
-implementation("com.github.long216:XPopup-New:2.9.24")
+implementation("com.github.long216:XPopup-New:2.9.25")
 ```
 
 xpopup依赖了`subsampling-scale-image-view`, 如果你也依赖了这个库并且版本冲突，可以做个exclude即可：
 ```groovy
-implementation ('com.github.long216:XPopup-New:2.9.24'){
+implementation ('com.github.long216:XPopup-New:2.9.25'){
   exclude group: "com.davemorrissey.labs", module: "subsampling-scale-image-view-androidx"
 }
 ```
