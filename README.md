@@ -5,7 +5,7 @@
 国内Gitee镜像地址：https://gitee.com/lxj_gitee/XPopup
 
 
-### 中文 | [English](https://github.com/li-xiaojun/XPopup/blob/master/README-en.md)
+### 中文 | [English](README-en.md)
 - 内置几种了常用的弹窗，十几种良好的动画，将弹窗和动画的自定义设计的极其简单；目前还没有出现XPopup实现不了的弹窗效果。
   内置弹窗允许你使用项目已有的布局，同时还能用上XPopup提供的动画，交互和逻辑封装。
 - UI动画简洁，遵循Material Design，在设计动画的时候考虑了很多细节，过渡，层级的变化
@@ -85,36 +85,25 @@ Gif录制的有些卡顿，真机预览效果更佳。扫描二维码下载Demo�
 
 ## Gradle
 
-从 [2.9.24](https://github.com/long216/XPopup-New/releases/tag/2.9.24) 起，GitHub Actions 将 XPopup-New 发布到公开的 [Maven 分支](https://github.com/long216/XPopup-New/tree/maven)。无需 Token，要求 `minSdk >= 21`、`compileSdk >= 35`。
+[XPopup-New 2.9.24](https://github.com/long216/XPopup-New/releases/tag/2.9.24) 可直接从 JitPack 获取，无需 Token。要求 `minSdk >= 21`、`compileSdk >= 35`。
 
-在 `settings.gradle` 的仓库列表中加入以下配置。示例中的 JitPack 仅用于传递依赖 EasyAdapter。如果已有其他 JitPack 依赖，保留原有配置并将 XPopup-New 仓库放在 JitPack 前面。
+在 `settings.gradle.kts` 或 `settings.gradle` 中保留 `google()` 和 `mavenCentral()`，只需额外添加 JitPack。已有 JitPack 配置的项目无需重复添加。如果配置了仓库过滤规则，请允许 `com.github.long216` 和 `com.github.li-xiaojun` 两个组。
 
-```groovy
+```kotlin
 dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven {
-            url = uri("https://raw.githubusercontent.com/long216/XPopup-New/maven/")
-            content { includeModule("com.github.long216", "XPopup-New") }
-        }
-        maven {
-            url = uri("https://jitpack.io")
-            content { includeModule("com.github.li-xiaojun", "EasyAdapter") }
-        }
+        maven { url = uri("https://jitpack.io") }
     }
 }
 ```
 
-在模块的 `build.gradle` 的 `dependencies` 中添加依赖。
+在模块的 `build.gradle.kts` 或 `build.gradle` 的 `dependencies` 中添加依赖。
 
-```groovy
-implementation 'com.github.long216:XPopup-New:2.9.24'
+```kotlin
+implementation("com.github.long216:XPopup-New:2.9.24")
 ```
-
-### 发布新版本
-
-更新 `gradle.properties` 的 `xpopup_version` 并推送到 `master`。可以用 `docs/releases/<版本号>.md` 提供发布说明。在 [Publish XPopup](https://github.com/long216/XPopup-New/actions/workflows/publish.yml) 中选择 `master` 运行工作流，或推送同名数字标签（例如 `2.9.24`）。任选一种方式即可。工作流会校验产物、更新 Maven 分支并创建 GitHub Release。已发布的版本不会被覆盖。
 
 xpopup依赖了`subsampling-scale-image-view`, 如果你也依赖了这个库并且版本冲突，可以做个exclude即可：
 ```groovy
@@ -122,6 +111,15 @@ implementation ('com.github.long216:XPopup-New:2.9.24'){
   exclude group: "com.davemorrissey.labs", module: "subsampling-scale-image-view-androidx"
 }
 ```
+
+### 发布新版本
+
+更新 `gradle.properties` 的 `xpopup_version` 并推送到 `master`。可在 `docs/releases/<版本号>.md` 中提供发布说明。选择以下一种方式启动发布。
+
+- 在 [Publish XPopup](https://github.com/long216/XPopup-New/actions/workflows/publish.yml) 中选择 `master`，点击 **Run workflow**。
+- 推送与版本号一致的数字标签。
+
+GitHub Actions 从源码构建 AAR 和源码包，创建或检查版本标签，然后触发 JitPack 构建。两个平台生成的 AAR 一致后，Actions 会创建 GitHub Release。已发布的版本只做校验，不会覆盖标签和附件。
 
 ## 使用文档
 

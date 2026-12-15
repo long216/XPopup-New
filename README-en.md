@@ -6,7 +6,7 @@
 
 ### You can click the Ad Image to buy me a coffee!!!
 
-### English | [中文]()
+### English | [中文](README.md)
 
 Powerful，material UI，elegant interaction general popup！can absolutely replace Dialog，PopupWindow，PopupMenu，BottomSheet，DrawerLayout，Spinner. With built-in many beautiful animation，you can custom your UI and logic！
 
@@ -47,31 +47,24 @@ Scan qrcode to download Demo.apk：
 
 ## Gradle
 
-Starting with [2.9.24](https://github.com/long216/XPopup-New/releases/tag/2.9.24), XPopup-New is available from the public [Maven branch](https://github.com/long216/XPopup-New/tree/maven) without a token. Use `minSdk >= 21` and `compileSdk >= 35`.
+[XPopup-New 2.9.24](https://github.com/long216/XPopup-New/releases/tag/2.9.24) is available on JitPack without a token. Use `minSdk >= 21` and `compileSdk >= 35`.
 
-Add the repositories in `settings.gradle`. The example uses JitPack for EasyAdapter. If other dependencies also use JitPack, keep your existing JitPack configuration after the XPopup-New repository.
+Keep `google()` and `mavenCentral()` in `settings.gradle.kts` or `settings.gradle`. Add JitPack once for both XPopup-New and EasyAdapter. If you use repository filters, include both `com.github.long216` and `com.github.li-xiaojun`.
 
-```groovy
+```kotlin
 dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven {
-            url = uri("https://raw.githubusercontent.com/long216/XPopup-New/maven/")
-            content { includeModule("com.github.long216", "XPopup-New") }
-        }
-        maven {
-            url = uri("https://jitpack.io")
-            content { includeModule("com.github.li-xiaojun", "EasyAdapter") }
-        }
+        maven { url = uri("https://jitpack.io") }
     }
 }
 ```
 
-Add the dependency to your module's `build.gradle`.
+Add the dependency to your module's `build.gradle.kts` or `build.gradle`.
 
-```groovy
-implementation 'com.github.long216:XPopup-New:2.9.24'
+```kotlin
+implementation("com.github.long216:XPopup-New:2.9.24")
 ```
 
 ## WIKI
