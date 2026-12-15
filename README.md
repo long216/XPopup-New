@@ -1,5 +1,5 @@
 ## XPopup
-![](https://api.bintray.com/packages/li-xiaojun/jrepo/xpopup/images/download.svg)  ![](https://img.shields.io/badge/platform-android-blue.svg)  ![](https://img.shields.io/badge/author-li--xiaojun-brightgreen.svg) ![](https://img.shields.io/badge/compileSdkVersion-28-blue.svg) ![](https://img.shields.io/badge/minSdkVersion-19-blue.svg) ![](https://img.shields.io/hexpm/l/plug.svg)
+![](https://api.bintray.com/packages/li-xiaojun/jrepo/xpopup/images/download.svg)  ![](https://img.shields.io/badge/platform-android-blue.svg)  ![](https://img.shields.io/badge/author-li--xiaojun-brightgreen.svg) ![](https://img.shields.io/badge/compileSdkVersion-35-blue.svg) ![](https://img.shields.io/badge/minSdkVersion-21-blue.svg) ![](https://img.shields.io/hexpm/l/plug.svg)
 ![](screenshot/logo.png)
 
 国内Gitee镜像地址：https://gitee.com/lxj_gitee/XPopup
@@ -85,35 +85,40 @@ Gif录制的有些卡顿，真机预览效果更佳。扫描二维码下载Demo�
 
 ## Gradle
 
-[![](https://jitpack.io/v/long216/XPopup-New.svg)](https://jitpack.io/#long216/XPopup-New)
-```
-implementation 'com.github.long216:XPopup-New:2.9.23'
-```
-jitpack还要求在工程根目录的`build.gradle`中添加如下：
-```
-allprojects {
+从 [2.9.24](https://github.com/long216/XPopup-New/releases/tag/2.9.24) 起，GitHub Actions 将 XPopup-New 发布到公开的 [Maven 分支](https://github.com/long216/XPopup-New/tree/maven)。无需 Token，要求 `minSdk >= 21`、`compileSdk >= 35`。
+
+在 `settings.gradle` 的仓库列表中加入以下配置。示例中的 JitPack 仅用于传递依赖 EasyAdapter。如果已有其他 JitPack 依赖，保留原有配置并将 XPopup-New 仓库放在 JitPack 前面。
+
+```groovy
+dependencyResolutionManagement {
     repositories {
-        ...
-        maven { url 'https://jitpack.io' }
+        google()
+        mavenCentral()
+        maven {
+            url = uri("https://raw.githubusercontent.com/long216/XPopup-New/maven/")
+            content { includeModule("com.github.long216", "XPopup-New") }
+        }
+        maven {
+            url = uri("https://jitpack.io")
+            content { includeModule("com.github.li-xiaojun", "EasyAdapter") }
+        }
     }
 }
 ```
 
-其中编译版本必须 >= 35：
-```
-compileSdkVersion 35
+在模块的 `build.gradle` 的 `dependencies` 中添加依赖。
+
+```groovy
+implementation 'com.github.long216:XPopup-New:2.9.24'
 ```
 
-必须添加的依赖库，版本不用和我一致：
-```groovy
-implementation 'androidx.appcompat:appcompat:1.3.1'
-implementation 'com.google.android.material:material:1.4.0'
-implementation 'androidx.recyclerview:recyclerview:1.2.1'
-```
+### 发布新版本
+
+更新 `gradle.properties` 的 `xpopup_version` 并推送到 `master`。可以用 `docs/releases/<版本号>.md` 提供发布说明。在 [Publish XPopup](https://github.com/long216/XPopup-New/actions/workflows/publish.yml) 中选择 `master` 运行工作流，或推送同名数字标签（例如 `2.9.24`）。任选一种方式即可。工作流会校验产物、更新 Maven 分支并创建 GitHub Release。已发布的版本不会被覆盖。
 
 xpopup依赖了`subsampling-scale-image-view`, 如果你也依赖了这个库并且版本冲突，可以做个exclude即可：
 ```groovy
-implementation ('com.github.long216:XPopup-New:2.9.23'){
+implementation ('com.github.long216:XPopup-New:2.9.24'){
   exclude group: "com.davemorrissey.labs", module: "subsampling-scale-image-view-androidx"
 }
 ```

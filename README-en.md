@@ -1,5 +1,5 @@
 ## XPopup
-![](https://api.bintray.com/packages/li-xiaojun/jrepo/xpopup/images/download.svg)  ![](https://img.shields.io/badge/platform-android-blue.svg)  ![](https://img.shields.io/badge/author-li--xiaojun-brightgreen.svg) ![](https://img.shields.io/badge/compileSdkVersion-26-blue.svg) ![](https://img.shields.io/badge/minSdkVersion-15-blue.svg) ![](https://img.shields.io/hexpm/l/plug.svg)
+![](https://api.bintray.com/packages/li-xiaojun/jrepo/xpopup/images/download.svg)  ![](https://img.shields.io/badge/platform-android-blue.svg)  ![](https://img.shields.io/badge/author-li--xiaojun-brightgreen.svg) ![](https://img.shields.io/badge/compileSdkVersion-35-blue.svg) ![](https://img.shields.io/badge/minSdkVersion-21-blue.svg) ![](https://img.shields.io/hexpm/l/plug.svg)
 ![](screenshot/logo.png)
 
 <a href="https://tracking.gitads.io/?repo=XPopup"><img src="https://images.gitads.io/XPopup" style="width: 80%;height:auto"/></a>
@@ -47,20 +47,32 @@ Scan qrcode to download Demo.apk：
 
 ## Gradle
 
-First, you need add gradle dependency：
+Starting with [2.9.24](https://github.com/long216/XPopup-New/releases/tag/2.9.24), XPopup-New is available from the public [Maven branch](https://github.com/long216/XPopup-New/tree/maven) without a token. Use `minSdk >= 21` and `compileSdk >= 35`.
+
+Add the repositories in `settings.gradle`. The example uses JitPack for EasyAdapter. If other dependencies also use JitPack, keep your existing JitPack configuration after the XPopup-New repository.
+
 ```groovy
-implementation 'com.lxj:xpopup:1.9.0'
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri("https://raw.githubusercontent.com/long216/XPopup-New/maven/")
+            content { includeModule("com.github.long216", "XPopup-New") }
+        }
+        maven {
+            url = uri("https://jitpack.io")
+            content { includeModule("com.github.li-xiaojun", "EasyAdapter") }
+        }
+    }
+}
 ```
 
-Second, you also need these：
+Add the dependency to your module's `build.gradle`.
+
 ```groovy
-//version must >= 26
-implementation 'com.android.support:appcompat-v7:28.0.0'
-implementation 'com.android.support:recyclerview-v7:28.0.0'
-implementation 'com.android.support:design:28.0.0'
+implementation 'com.github.long216:XPopup-New:2.9.24'
 ```
-
-
 
 ## WIKI
 

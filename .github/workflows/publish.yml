@@ -1,0 +1,107 @@
+name: Publish XPopup
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-xpopup
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/master' || github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      REPO: library/build/maven
+      MODULE: com/github/long216/XPopup-New
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Check version and load existing Maven metadata
+        shell: bash
+        run: |
+          version=$(sed -n 's/^xpopup_version=//p' gradle.properties)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "$version" ]]; then
+            echo "::error::Tag does not match xpopup_version=$version"
+            exit 1
+          fi
+          tag=$(git ls-remote origin "refs/tags/$version")
+          if [[ -n "$tag" ]]; then
+            git fetch --depth=1 origin "refs/tags/$version"
+            [[ $(git rev-parse 'FETCH_HEAD^{commit}') == "$GITHUB_SHA" ]] || exit 1
+          fi
+
+          git init -b maven "$REPO"
+          git -C "$REPO" remote add origin "$(git remote get-url origin)"
+          branch=$(git ls-remote origin refs/heads/maven)
+          if [[ -n "$branch" ]]; then
+            git -C "$REPO" fetch --depth=1 origin refs/heads/maven
+            git -C "$REPO" reset --hard FETCH_HEAD
+          fi
+          if [[ -d "$REPO/$MODULE/$version" ]]; then
+            # A retry after publishing Maven must reuse the original binaries.
+            if [[ $(git -C "$REPO" log -1 --format=%s) != "Publish $version from $GITHUB_SHA" ]]; then
+              echo "::error::Version $version is already published"
+              exit 1
+            fi
+            echo 'REUSE=true' >> "$GITHUB_ENV"
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        if: env.REUSE != 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Build release AAR and Maven repository
+        if: env.REUSE != 'true'
+        run: ./gradlew --no-daemon :library:publishReleasePublicationToGithubRepository
+
+      - name: Verify release artifacts
+        shell: bash
+        run: |
+          cd "$REPO/$MODULE/$VERSION"
+          base="XPopup-New-$VERSION"
+          unzip -tq "$base.aar"
+          unzip -tq "$base-sources.jar"
+          unzip -p "$base.aar" classes.jar > "$RUNNER_TEMP/classes.jar"
+          unzip -Z1 "$RUNNER_TEMP/classes.jar" | grep -Fx 'com/lxj/xpopup/XPopup.class'
+          for file in "$base.aar" "$base.pom" "$base.module" "$base-sources.jar"; do
+            echo "$(cat "$file.sha256")  $file" >> "$RUNNER_TEMP/SHA256SUMS"
+          done
+          sha256sum -c "$RUNNER_TEMP/SHA256SUMS"
+
+      - name: Publish Maven branch and GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$REUSE" != true ]]; then
+            git -C "$REPO" add -- "$MODULE"
+            git -C "$REPO" -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Publish $VERSION from $GITHUB_SHA"
+            git -C "$REPO" -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/maven
+          fi
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "Release $VERSION already exists"
+            exit 0
+          fi
+          notes=(--generate-notes)
+          if [[ -f "docs/releases/$VERSION.md" ]]; then
+            notes=(--notes-file "docs/releases/$VERSION.md")
+          fi
+          base="$REPO/$MODULE/$VERSION/XPopup-New-$VERSION"
+          gh release create "$VERSION" --title "$VERSION" --target "$GITHUB_SHA" "${notes[@]}" \
+            "$base.aar" "$base.pom" "$base.module" "$base-sources.jar" "$RUNNER_TEMP/SHA256SUMS"
