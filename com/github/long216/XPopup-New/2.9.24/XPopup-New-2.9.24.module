@@ -1,0 +1,159 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.github.long216",
+    "module": "XPopup-New",
+    "version": "2.9.24",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.15.0"
+          }
+        },
+        {
+          "group": "androidx.recyclerview",
+          "module": "recyclerview",
+          "version": {
+            "requires": "1.3.2"
+          }
+        },
+        {
+          "group": "com.davemorrissey.labs",
+          "module": "subsampling-scale-image-view-androidx",
+          "version": {
+            "requires": "3.10.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "XPopup-New-2.9.24.aar",
+          "url": "XPopup-New-2.9.24.aar",
+          "size": 279985,
+          "sha512": "5d7c717ffc6e3949c0172d2a3684f28a287efd0fa02b416309f9bb1c3315cbb299f89d7f019291292a024325479b5a6f82396850ff4b917d21205237a4fe78e7",
+          "sha256": "4efe138ce3e8be9d462c560e32f1c7b65e68721276b3caad0656b7f0eb5c0420",
+          "sha1": "06af508ac16fec8427d794062859fa47e8abde45",
+          "md5": "649c89b9b94c15692a7c3d0e6680e226"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.android.material",
+          "module": "material",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "com.github.li-xiaojun",
+          "module": "EasyAdapter",
+          "version": {
+            "requires": "1.2.8"
+          }
+        },
+        {
+          "group": "com.github.bumptech.glide",
+          "module": "glide",
+          "version": {
+            "requires": "4.12.0"
+          }
+        },
+        {
+          "group": "androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.7.0"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.15.0"
+          }
+        },
+        {
+          "group": "androidx.recyclerview",
+          "module": "recyclerview",
+          "version": {
+            "requires": "1.3.2"
+          }
+        },
+        {
+          "group": "com.davemorrissey.labs",
+          "module": "subsampling-scale-image-view-androidx",
+          "version": {
+            "requires": "3.10.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "XPopup-New-2.9.24.aar",
+          "url": "XPopup-New-2.9.24.aar",
+          "size": 279985,
+          "sha512": "5d7c717ffc6e3949c0172d2a3684f28a287efd0fa02b416309f9bb1c3315cbb299f89d7f019291292a024325479b5a6f82396850ff4b917d21205237a4fe78e7",
+          "sha256": "4efe138ce3e8be9d462c560e32f1c7b65e68721276b3caad0656b7f0eb5c0420",
+          "sha1": "06af508ac16fec8427d794062859fa47e8abde45",
+          "md5": "649c89b9b94c15692a7c3d0e6680e226"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "XPopup-New-2.9.24-sources.jar",
+          "url": "XPopup-New-2.9.24-sources.jar",
+          "size": 132504,
+          "sha512": "b1e47dfb3f2db70be0291724cbe60a0e5480db8cfba46f2aa06e18f07e99165a2c7238531f82156666dd8f69afc19fcbe5b8667afd8d836b9b7df78e3d8d0f2a",
+          "sha256": "9fd0f37b4f9b47ac97e61e1f2b7ae2314924042c3d380d1cfb9142792cd68df8",
+          "sha1": "9fdabea1508d784410e9b390b3a67d6d0a0e7555",
+          "md5": "a81f9f48cc4b91fa853ce909b36c284e"
+        }
+      ]
+    }
+  ]
+}
